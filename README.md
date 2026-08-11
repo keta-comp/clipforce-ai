@@ -287,5 +287,6 @@ runtime as-is. Deploy it to Render, Railway, Fly.io, or any Node host:
 - For production use `DATA_PROVIDER=supabase` + `STORAGE_PROVIDER=supabase` and apply
   `supabase/migrations/0001_init.sql` so data persists.
 - Point the frontend's `VITE_API_URL` at the deployed backend URL.
+- A ready-to-use Render blueprint is at `render.yaml` (repo root): it deploys the backend as a web service in mock mode. Set the Vercel frontend's `VITE_API_URL` to that Render URL (e.g. `https://clipforge-backend.onrender.com`).
 
 The whole app also runs end-to-end in `MOCK_MODE` with no keys if every provider is `mock`.

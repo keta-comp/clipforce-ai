@@ -1,0 +1,50 @@
+# render.yaml — ClipForge AI backend (Render)
+#
+# The frontend is deployed separately to Vercel (see frontend/vercel.json).
+# They are connected at runtime: the Vercel frontend calls this backend via
+# the VITE_API_URL env var (= https://clipforge-backend.onrender.com).
+#
+# Deploy: Render Dashboard -> New -> Blueprint -> connect this repo.
+# Render auto-reads this file and creates the service below.
+
+services:
+  - type: web
+    name: clipforge-backend
+    rootDir: backend
+    runtime: node
+    plan: free
+    buildCommand: npm run build        # tsc -> dist
+    startCommand: npm start             # node dist/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Render skips devDependencies when NODE_ENV=production, which would
+      # break the `tsc` build. This forces them to install so the build works.
+      - key: NPM_CONFIG_PRODUCTION
+        value: "false"
+      # Runs fully in MOCK mode with no keys. Switch these for real output.
+      - key: DATA_PROVIDER
+        value: mock
+      - key: AI_PROVIDER
+        value: mock
+      - key: TRANSCRIPTION_PROVIDER
+        value: mock
+      - key: STORAGE_PROVIDER
+        value: mock
+      - key: JWT_SECRET
+        generateValue: true
+      # Allow the Vercel frontend to call this API. Update to your real Vercel URL.
+      - key: CORS_ORIGINS
+        value: https://clipforge-ai.vercel.app
+      # ---- Production (Supabase + real providers) ----
+      # DATA_PROVIDER=supabase
+      # SUPABASE_URL=...
+      # SUPABASE_ANON_KEY=...
+      # SUPABASE_SERVICE_ROLE_KEY=...
+      # AI_PROVIDER=gemini
+      # AI_API_KEY=...
+      # TRANSCRIPTION_PROVIDER=openai
+      # TRANSCRIPTION_API_KEY=...
+      # STORAGE_PROVIDER=supabase
+      # FFMPEG_PATH=/usr/bin/ffmpeg
