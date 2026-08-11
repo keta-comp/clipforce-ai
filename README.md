@@ -264,29 +264,31 @@ All requests are validated with Zod; errors return friendly messages (never raw
 stack traces).
 
 
-## Deploy to Vercel (frontend)
+## Deploy to Vercel (multi-service)
 
-The frontend is a static Vite SPA. Deploy it to Vercel; host the API separately.
+Vercel hosts **both** the frontend (Vite SPA) and the backend (Express) as a
+single multi-service project. The root `vercel.json` declares the two services
+and the rewrites that route `/api/*` to the backend and everything else to the
+frontend.
 
 1. In Vercel, **Import Git Repository** and select your repo.
-2. Set **Root Directory** to `frontend`. (Build config is also in `frontend/vercel.json`.)
-3. Build settings:
-   - Framework Preset: **Vite**
-   - Build Command: `vite build`
-   - Output Directory: `dist`
-4. Add Environment Variable:
-   - `VITE_API_URL` = public URL of your backend (e.g. `https://clipforge-backend.onrender.com`).
-     If empty, the app calls `/api` on the Vercel domain, which has no backend — set it.
-5. Deploy.
+2. **Root Directory:** leave as the repo root (`.`). Vercel reads the root
+   `vercel.json`, which declares:
+   - `frontend` → `root: "frontend"`, `framework: "vite"`
+   - `backend`  → `root: "backend"`
+3. **No `VITE_API_URL` needed** — the rewrites proxy `/api/*` to the backend
+   service, so the frontend's relative `/api` calls resolve automatically.
+4. **Environment Variables** (optional, on the `backend` service in Vercel
+   settings) for real providers / Supabase — see `backend/.env.example`. Mock
+   mode needs none.
+5. **Deploy.**
 
-### Hosting the API
-The backend is a long-running Express service and cannot run on Vercel's serverless
-runtime as-is. Deploy it to Render, Railway, Fly.io, or any Node host:
-- Set `PORT` (host-provided), plus `DATA_PROVIDER`, `AI_PROVIDER`, `TRANSCRIPTION_PROVIDER`,
-  `STORAGE_PROVIDER` and the matching API keys (see `backend/.env.example`).
-- For production use `DATA_PROVIDER=supabase` + `STORAGE_PROVIDER=supabase` and apply
-  `supabase/migrations/0001_init.sql` so data persists.
-- Point the frontend's `VITE_API_URL` at the deployed backend URL.
-- A ready-to-use Render blueprint is at `render.yaml` (repo root): it deploys the backend as a web service in mock mode. Set the Vercel frontend's `VITE_API_URL` to that Render URL (e.g. `https://clipforge-backend.onrender.com`).
+The app runs end-to-end in mock mode with no keys. To switch to real providers
+(Gemini / OpenAI, Supabase, real ffmpeg), set the corresponding env vars on
+the backend service.
 
-The whole app also runs end-to-end in `MOCK_MODE` with no keys if every provider is `mock`.
+### Alternative: host the backend elsewhere (Render)
+A ready-to-use Render blueprint is at `render.yaml` (repo root) as a fallback.
+If you go that route, drop the `backend` entry from the root `vercel.json` and
+set `VITE_API_URL` on the Vercel frontend to the Render URL
+(e.g. `https://clipforge-backend.onrender.com`).
