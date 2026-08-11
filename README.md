@@ -262,5 +262,30 @@ GET    /api/health
 
 All requests are validated with Zod; errors return friendly messages (never raw
 stack traces).
-#   c l i p f o r c e - a i  
- 
+
+
+## Deploy to Vercel (frontend)
+
+The frontend is a static Vite SPA. Deploy it to Vercel; host the API separately.
+
+1. In Vercel, **Import Git Repository** and select your repo.
+2. Set **Root Directory** to `frontend`. (Build config is also in `frontend/vercel.json`.)
+3. Build settings:
+   - Framework Preset: **Vite**
+   - Build Command: `vite build`
+   - Output Directory: `dist`
+4. Add Environment Variable:
+   - `VITE_API_URL` = public URL of your backend (e.g. `https://clipforge-backend.onrender.com`).
+     If empty, the app calls `/api` on the Vercel domain, which has no backend — set it.
+5. Deploy.
+
+### Hosting the API
+The backend is a long-running Express service and cannot run on Vercel's serverless
+runtime as-is. Deploy it to Render, Railway, Fly.io, or any Node host:
+- Set `PORT` (host-provided), plus `DATA_PROVIDER`, `AI_PROVIDER`, `TRANSCRIPTION_PROVIDER`,
+  `STORAGE_PROVIDER` and the matching API keys (see `backend/.env.example`).
+- For production use `DATA_PROVIDER=supabase` + `STORAGE_PROVIDER=supabase` and apply
+  `supabase/migrations/0001_init.sql` so data persists.
+- Point the frontend's `VITE_API_URL` at the deployed backend URL.
+
+The whole app also runs end-to-end in `MOCK_MODE` with no keys if every provider is `mock`.
