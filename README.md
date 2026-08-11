@@ -262,3 +262,5 @@ GET    /api/health
 
 All requests are validated with Zod; errors return friendly messages (never raw
 stack traces).
+#   c l i p f o r c e - a i  
+ 
