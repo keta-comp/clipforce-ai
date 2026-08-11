@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-background text-foreground font-sans antialiased;
+  margin: 0;
+}
+
+/* Custom scrollbar for a more "app" feel */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted rounded-full;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  .card-surface {
+    @apply bg-card border border-border rounded-lg;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+  .hero-gradient {
+    background:
+      radial-gradient(60% 60% at 50% 0%, rgba(124, 92, 255, 0.25), transparent 70%),
+      radial-gradient(40% 40% at 80% 20%, rgba(34, 211, 238, 0.18), transparent 70%);
+  }
+  .input-base {
+    @apply w-full rounded-md bg-muted border border-border px-3 py-2 text-sm text-foreground
+      placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/60
+      focus:border-primary/50 transition;
+  }
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  }
+  .btn-shimmer:hover::after {
+    animation: shimmer 1.2s;
+  }
+}

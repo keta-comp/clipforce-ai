@@ -1,0 +1,39 @@
+# ===================== Dependencies =====================
+node_modules/
+.pnp
+.pnp.js
+
+# ===================== Build output =====================
+dist/
+build/
+out/
+*.tsbuildinfo
+*.cache
+
+# ===================== Env / secrets =====================
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ===================== Runtime artifacts =====================
+tmp/
+storage/
+*.log
+npm-debug.log*
+
+# ===================== OS =====================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ===================== Editor / IDE =====================
+.vscode/
+.idea/
+*.swb
+
+# ===================== Agent / tooling =====================
+.workbuddy-ai/
+
+# ===================== Misc =====================
+coverage/
